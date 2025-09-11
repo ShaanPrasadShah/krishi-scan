@@ -1,5 +1,7 @@
 import numpy as np
 from tensorflow.keras.preprocessing import image
+#from tensorflow.keras.utils import img_to_array, load_img
+
 from PIL import Image
 
 def preprocess_image(img: Image.Image, target_size=(128, 128)):
