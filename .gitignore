@@ -1,0 +1,4 @@
+# Ignore large model files
+backend_fastapi/plant_disease_cnn_model.keras
+*.h5
+*.tflite
