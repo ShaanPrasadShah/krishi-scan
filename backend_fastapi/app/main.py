@@ -1,18 +1,14 @@
-# app/main.py
 from fastapi import FastAPI
-from app.predict import router as predict_router
+from app import database
+from app.models import user_model, prediction_model, chat_model
+from app.routers import auth, predict, chat
 
-# Create FastAPI app instance
-app = FastAPI(
-    title="Krishi-Scan Plant Disease API",
-    description="API for predicting plant diseases using a trained CNN model",
-    version="1.0.0"
-)
+# Create DB tables
+database.Base.metadata.create_all(bind=database.engine)
 
-# Include routes
-app.include_router(predict_router, prefix="/api")
+app = FastAPI(title="Krishi-Scan API")
 
-# Root endpoint
-@app.get("/")
-def home():
-    return {"message": "Welcome to Krishi-Scan API. Use /api/predict to get predictions."}
+# Register routers
+app.include_router(auth.router)
+app.include_router(predict.router)
+app.include_router(chat.router)
