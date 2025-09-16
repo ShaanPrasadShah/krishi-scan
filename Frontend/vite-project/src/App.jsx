@@ -1,8 +1,17 @@
+import { Routes, Route } from "react-router-dom";
+import Login from "./components/Login";
+import Signup from "./components/Signup";
+import Dashboard from "./pages/Dashboard";
+import DetectDisease from "./pages/DetectDisease";
+
 function App() {
   return (
-    <div className="min-h-screen bg-gray-100 flex justify-center items-center">
-      <h1 className="text-3xl font-bold underline text-blue-600">Hello World!</h1>
-    </div>
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/dashboard" element={<Dashboard/>} />
+      <Route path="/detect" element={<DetectDisease/>} />
+    </Routes>
   );
 }
 
